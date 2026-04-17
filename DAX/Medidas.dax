@@ -1,0 +1,214 @@
+// =====================================================================
+// BIBLIOTECA DE MEDIDAS DAX — BI DE SENTIMENTOS
+// Organize em uma tabela de medidas chamada "_Medidas" (tabela vazia).
+// =====================================================================
+
+// ───────────────── GRUPO 1: VOLUMETRIA ─────────────────
+
+Qtde Mensagens =
+COUNTROWS ( F_Mensagens )
+
+Qtde Mensagens Positivas =
+CALCULATE (
+    [Qtde Mensagens],
+    F_Mensagens[Sentimento] = "Positivo"
+)
+
+Qtde Mensagens Neutras =
+CALCULATE (
+    [Qtde Mensagens],
+    F_Mensagens[Sentimento] = "Neutro"
+)
+
+Qtde Mensagens Negativas =
+CALCULATE (
+    [Qtde Mensagens],
+    F_Mensagens[Sentimento] = "Negativo"
+)
+
+Qtde Clientes Únicos =
+DISTINCTCOUNT ( F_Mensagens[IdCliente] )
+
+
+// ───────────────── GRUPO 2: PERCENTUAIS ─────────────────
+
+% Positivo =
+DIVIDE ( [Qtde Mensagens Positivas], [Qtde Mensagens] )
+
+% Neutro =
+DIVIDE ( [Qtde Mensagens Neutras], [Qtde Mensagens] )
+
+% Negativo =
+DIVIDE ( [Qtde Mensagens Negativas], [Qtde Mensagens] )
+
+
+// ───────────────── GRUPO 3: SCORE ─────────────────
+
+Score Médio =
+AVERAGE ( F_Mensagens[SentimentScore] )
+
+Score Mediano =
+MEDIAN ( F_Mensagens[SentimentScore] )
+
+Score Mínimo =
+MIN ( F_Mensagens[SentimentScore] )
+
+Score Máximo =
+MAX ( F_Mensagens[SentimentScore] )
+
+// NPS-like: (%Positivo − %Negativo) — varia de -100% a +100%
+Índice de Satisfação =
+[% Positivo] - [% Negativo]
+
+
+// ───────────────── GRUPO 4: VARIAÇÃO TEMPORAL ─────────────────
+
+Score Médio MA =
+VAR _MesAtual = MAX ( D_Calendario[Data] )
+RETURN
+    CALCULATE (
+        [Score Médio],
+        DATESBETWEEN (
+            D_Calendario[Data],
+            EOMONTH ( _MesAtual, -1 ) + 1,
+            EOMONTH ( _MesAtual, 0 )
+        )
+    )
+
+Score Médio Mês Anterior =
+CALCULATE (
+    [Score Médio],
+    DATEADD ( D_Calendario[Data], -1, MONTH )
+)
+
+Variação Score MoM =
+VAR _Atual = [Score Médio]
+VAR _Anterior = [Score Médio Mês Anterior]
+RETURN
+    IF ( NOT ISBLANK ( _Anterior ), _Atual - _Anterior )
+
+Qtde Mensagens Mês Anterior =
+CALCULATE (
+    [Qtde Mensagens],
+    DATEADD ( D_Calendario[Data], -1, MONTH )
+)
+
+Variação Volume MoM % =
+DIVIDE (
+    [Qtde Mensagens] - [Qtde Mensagens Mês Anterior],
+    [Qtde Mensagens Mês Anterior]
+)
+
+
+// ───────────────── GRUPO 5: RANKING & CRÍTICOS ─────────────────
+
+Ranking Cliente por Volume =
+IF (
+    HASONEVALUE ( D_Clientes[Cliente] ),
+    RANKX (
+        ALL ( D_Clientes[Cliente] ),
+        [Qtde Mensagens],
+        ,
+        DESC,
+        DENSE
+    )
+)
+
+Ranking Cliente por Negatividade =
+IF (
+    HASONEVALUE ( D_Clientes[Cliente] ),
+    RANKX (
+        ALL ( D_Clientes[Cliente] ),
+        [% Negativo],
+        ,
+        DESC,
+        DENSE
+    )
+)
+
+Flag Cliente Crítico =
+VAR _Neg = [% Negativo]
+VAR _Qtd = [Qtde Mensagens]
+RETURN
+    IF ( _Neg >= 0.5 && _Qtd >= 2, 1, 0 )
+
+Qtde Clientes Críticos =
+SUMX (
+    VALUES ( D_Clientes[IdCliente] ),
+    [Flag Cliente Crítico]
+)
+
+
+// ───────────────── GRUPO 6: FRASES-CHAVE ─────────────────
+
+Qtde Frases =
+COUNTROWS ( F_KeyPhrases )
+
+Frases Distintas =
+DISTINCTCOUNT ( F_KeyPhrases[Frase] )
+
+Top Frase =
+VAR _TabFrases =
+    ADDCOLUMNS (
+        VALUES ( F_KeyPhrases[Frase] ),
+        "@Contagem", CALCULATE ( COUNTROWS ( F_KeyPhrases ) )
+    )
+VAR _TopN =
+    TOPN ( 1, _TabFrases, [@Contagem], DESC )
+RETURN
+    CONCATENATEX ( _TopN, F_KeyPhrases[Frase], ", " )
+
+Top 5 Frases =
+VAR _TabFrases =
+    ADDCOLUMNS (
+        VALUES ( F_KeyPhrases[Frase] ),
+        "@Contagem", CALCULATE ( COUNTROWS ( F_KeyPhrases ) )
+    )
+VAR _Top5 =
+    TOPN ( 5, _TabFrases, [@Contagem], DESC )
+RETURN
+    CONCATENATEX (
+        _Top5,
+        F_KeyPhrases[Frase] & " (" & [@Contagem] & ")",
+        UNICHAR ( 10 )
+    )
+
+
+// ───────────────── GRUPO 7: KPIs FORMATADOS ─────────────────
+
+KPI Score Médio Formatado =
+VAR _Score = [Score Médio]
+VAR _Emoji =
+    SWITCH (
+        TRUE (),
+        _Score >= 0.66, "▲",
+        _Score >= 0.33, "●",
+        "▼"
+    )
+RETURN
+    _Emoji & " " & FORMAT ( _Score, "0.00" )
+
+Cor Semáforo =
+SWITCH (
+    TRUE (),
+    [Score Médio] >= 0.66, "#2ECC71",
+    [Score Médio] >= 0.33, "#F39C12",
+    "#E74C3C"
+)
+
+Cor Barra % Negativo =
+IF ( [% Negativo] > 0.3, "#E74C3C", "#BDC3C7" )
+
+
+// ───────────────── GRUPO 8: DRILL-THROUGH / TEXTO ─────────────────
+
+Texto Última Mensagem =
+VAR _UltimaData = MAX ( F_Mensagens[Data] )
+RETURN
+    CALCULATE (
+        SELECTEDVALUE ( F_Mensagens[TextoMensagem] ),
+        F_Mensagens[Data] = _UltimaData
+    )
+
+Título Drill Cliente =
+"Detalhe do Cliente: " & SELECTEDVALUE ( D_Clientes[Cliente], "(selecione um cliente)" )

@@ -1,0 +1,115 @@
+{
+  "name": "Executivo Sentimentos",
+  "dataColors": [
+    "#2ECC71",
+    "#F39C12",
+    "#E74C3C",
+    "#3498DB",
+    "#34495E",
+    "#95A5A6",
+    "#16A085",
+    "#D35400"
+  ],
+  "background": "#FFFFFF",
+  "foreground": "#2C3E50",
+  "tableAccent": "#2ECC71",
+  "good": "#2ECC71",
+  "neutral": "#F39C12",
+  "bad": "#E74C3C",
+  "maximum": "#2ECC71",
+  "center": "#F39C12",
+  "minimum": "#E74C3C",
+  "null": "#BDC3C7",
+  "textClasses": {
+    "title": {
+      "fontFace": "Segoe UI Semibold",
+      "fontSize": 16,
+      "color": "#2C3E50"
+    },
+    "header": {
+      "fontFace": "Segoe UI",
+      "fontSize": 12,
+      "color": "#2C3E50"
+    },
+    "label": {
+      "fontFace": "Segoe UI",
+      "fontSize": 10,
+      "color": "#34495E"
+    },
+    "callout": {
+      "fontFace": "Segoe UI Semibold",
+      "fontSize": 28,
+      "color": "#2C3E50"
+    }
+  },
+  "visualStyles": {
+    "*": {
+      "*": {
+        "background": [
+          {
+            "color": { "solid": { "color": "#FFFFFF" } },
+            "transparency": 0
+          }
+        ],
+        "border": [
+          {
+            "show": true,
+            "color": { "solid": { "color": "#E5E5E5" } },
+            "radius": 6
+          }
+        ],
+        "visualHeader": [
+          {
+            "show": false
+          }
+        ],
+        "title": [
+          {
+            "show": true,
+            "fontColor": { "solid": { "color": "#2C3E50" } },
+            "fontFamily": "Segoe UI Semibold",
+            "fontSize": 12,
+            "alignment": "left"
+          }
+        ]
+      }
+    },
+    "card": {
+      "*": {
+        "dataLabels": [
+          {
+            "fontFamily": "Segoe UI Semibold",
+            "fontSize": 28,
+            "color": { "solid": { "color": "#2C3E50" } }
+          }
+        ],
+        "categoryLabels": [
+          {
+            "show": true,
+            "fontSize": 11,
+            "color": { "solid": { "color": "#7F8C8D" } }
+          }
+        ]
+      }
+    },
+    "slicer": {
+      "*": {
+        "general": [
+          {
+            "orientation": "horizontal"
+          }
+        ]
+      }
+    },
+    "page": {
+      "*": {
+        "background": [
+          {
+            "color": { "solid": { "color": "#F7F9FB" } },
+            "transparency": 0
+          }
+        ]
+      }
+    }
+  }
+}

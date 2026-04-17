@@ -1,0 +1,51 @@
+IdMensagem;Data;IdCliente;Cliente;Canal;Produto;TextoMensagem
+1;2026-01-05;C001;Ana Souza;Email;Plano Premium;Atendimento excelente, resolveram meu problema rapidamente. Estou muito satisfeita!
+2;2026-01-06;C002;Bruno Lima;Chat;Plano Básico;Péssimo serviço. Esperei mais de 2 horas e ninguém me atendeu. Quero cancelar.
+3;2026-01-07;C003;Carla Dias;WhatsApp;Plano Premium;O produto chegou no prazo e funcionou perfeitamente. Recomendo a todos.
+4;2026-01-08;C004;Diego Alves;Telefone;Plano Empresarial;A cobrança veio errada no meu boleto novamente. Já é a terceira vez este mês.
+5;2026-01-09;C005;Elisa Martins;Email;Plano Premium;Gostei do atendimento, a atendente foi muito educada e prestativa.
+6;2026-01-10;C006;Fábio Costa;Chat;Plano Básico;Aplicativo trava o tempo todo. Está inutilizável.
+7;2026-01-12;C007;Gabriela Rocha;WhatsApp;Plano Empresarial;Tudo certo com minha compra. Entrega rápida e produto conforme descrição.
+8;2026-01-14;C008;Henrique Melo;Telefone;Plano Básico;Liguei três vezes e ninguém soube me dar uma resposta. Frustrante.
+9;2026-01-15;C001;Ana Souza;Chat;Plano Premium;Queria só elogiar a equipe, vocês são fantásticos. Parabéns.
+10;2026-01-16;C009;Isabela Nunes;Email;Plano Premium;Produto de qualidade, entrega dentro do prazo. Estou satisfeita.
+11;2026-01-18;C002;Bruno Lima;Email;Plano Básico;Enviei um email semana passada e não recebi resposta até agora. Inaceitável.
+12;2026-01-20;C010;João Pereira;WhatsApp;Plano Empresarial;O suporte técnico não resolveu meu problema e ainda foi grosseiro.
+13;2026-01-22;C003;Carla Dias;Chat;Plano Premium;Amei a nova interface do app, ficou muito intuitiva.
+14;2026-01-24;C011;Karla Ribeiro;Telefone;Plano Básico;Fatura com valor divergente do contratado. Preciso de ajuste urgente.
+15;2026-01-26;C012;Lucas Ferreira;Email;Plano Premium;Excelente custo-benefício, vou renovar o plano com certeza.
+16;2026-01-28;C013;Mariana Santos;WhatsApp;Plano Empresarial;Sem comentários negativos, tudo funcionou como esperado.
+17;2026-01-30;C004;Diego Alves;Chat;Plano Empresarial;Demora absurda para resolver um chamado simples. Péssima experiência.
+18;2026-02-02;C014;Nelson Barros;Telefone;Plano Básico;Atendente foi atenciosa mas o problema continua sem solução.
+19;2026-02-04;C015;Olivia Torres;Email;Plano Premium;Produto superou minhas expectativas. Qualidade impressionante.
+20;2026-02-06;C005;Elisa Martins;Chat;Plano Premium;Tive uma dúvida e fui respondida rapidamente. Ótimo serviço.
+21;2026-02-08;C016;Paulo Machado;WhatsApp;Plano Empresarial;Cancelei o plano e continuaram cobrando. Vou procurar o Procon.
+22;2026-02-10;C006;Fábio Costa;Email;Plano Básico;Depois da atualização piorou muito. Voltem a versão anterior.
+23;2026-02-12;C017;Quésia Freitas;Telefone;Plano Premium;Muito satisfeita com o atendimento. Problema resolvido em 5 minutos.
+24;2026-02-14;C007;Gabriela Rocha;Chat;Plano Empresarial;Entrega atrasou duas semanas e ninguém informou nada.
+25;2026-02-16;C018;Rafael Cunha;WhatsApp;Plano Básico;App simples e funcional, cumpre o que promete.
+26;2026-02-18;C008;Henrique Melo;Email;Plano Básico;Serviço horrível, vou cancelar e não indicar para ninguém.
+27;2026-02-20;C019;Sofia Pinto;Chat;Plano Premium;Experiência agradável, voltarei a comprar.
+28;2026-02-22;C020;Thiago Gomes;Telefone;Plano Empresarial;Preciso de um gerente dedicado, este atendimento genérico não resolve.
+29;2026-02-24;C009;Isabela Nunes;WhatsApp;Plano Premium;Nota 10 para a equipe de suporte.
+30;2026-02-26;C021;Úrsula Vieira;Email;Plano Básico;Regular, nada de especial, mas também nada que desagrade.
+31;2026-02-28;C010;João Pereira;Chat;Plano Empresarial;Novamente com problemas no portal. Já reportei 4 vezes.
+32;2026-03-02;C022;Vinícius Braga;Telefone;Plano Premium;Estou adorando os novos recursos, muito úteis no dia a dia.
+33;2026-03-04;C011;Karla Ribeiro;Email;Plano Básico;Finalmente resolveram o problema da fatura. Demorou mas foi.
+34;2026-03-06;C023;Wagner Duarte;WhatsApp;Plano Empresarial;Péssima relação custo-benefício. Muito caro para o que oferece.
+35;2026-03-08;C012;Lucas Ferreira;Chat;Plano Premium;Renovei o plano e ganhei um upgrade. Muito feliz com a empresa.
+36;2026-03-10;C024;Xavier Lopes;Email;Plano Básico;Site caiu justamente no dia do pagamento. Recebi multa por atraso.
+37;2026-03-12;C013;Mariana Santos;Telefone;Plano Empresarial;Atendimento corporativo poderia ser mais ágil.
+38;2026-03-14;C025;Yara Cardoso;WhatsApp;Plano Premium;Adoro este aplicativo, recomendo para todos meus amigos.
+39;2026-03-16;C014;Nelson Barros;Chat;Plano Básico;Mais uma vez sem solução. Cansei.
+40;2026-03-18;C026;Zeca Moreira;Email;Plano Premium;Muito bom o novo módulo de relatórios. Facilita muito meu trabalho.
+41;2026-03-20;C015;Olivia Torres;Telefone;Plano Premium;Gostei do retorno rápido, parabéns pela equipe.
+42;2026-03-22;C027;Amanda Reis;WhatsApp;Plano Empresarial;Serviço médio, esperava mais pelo preço pago.
+43;2026-03-24;C016;Paulo Machado;Chat;Plano Empresarial;Continuam cobrando indevidamente. Próximo passo é o advogado.
+44;2026-03-26;C028;Bernardo Nogueira;Email;Plano Básico;Plano básico atende bem minhas necessidades, sem reclamações.
+45;2026-03-28;C017;Quésia Freitas;Telefone;Plano Premium;Sempre que preciso sou bem atendida. Obrigada!
+46;2026-03-30;C029;Camila Batista;WhatsApp;Plano Premium;Produto chegou quebrado e o suporte não quer trocar.
+47;2026-04-01;C018;Rafael Cunha;Chat;Plano Básico;Nada a reclamar, funciona bem.
+48;2026-04-03;C030;Daniel Tavares;Email;Plano Empresarial;Excelente parceria, nossa empresa está muito satisfeita com os resultados.
+49;2026-04-05;C019;Sofia Pinto;Telefone;Plano Premium;Atendimento foi ok mas poderia ser mais rápido.
+50;2026-04-07;C020;Thiago Gomes;WhatsApp;Plano Empresarial;Finalmente tive um atendimento à altura. Espero que mantenham.
